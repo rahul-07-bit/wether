@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder="Enter the city" spellcheck="true">
+            <button>
+                <img src="images/location.png" height="20px" width="20px" alt="Search" >
+            </button> 
+        </div>
+        <div class="Weather">
+            <img src="images/clear.png" class="weather" width="150px">
+        
+            <h1 id="city">Ghazipur</h1>
+            <h2 id="temp">25°C</h2>
+           </div>
+           <div class="row">
+            <div class="col1">
+                <img id="" src="images/humidity.png" width="80px">
+                <h3 id="per">35%</h3>
+                <h3 id="hu">Humidity</h3>
+             
+              </div>
+             <div class="col2">
+                <img src="images/wind-power.png" width="80px">
+                <h3 id="km">13 km/h</h3>
+                <h3 id="speed">Wind Speed</h3>
+             </div> 
+           </div>
+
+        </div>
+    </div>
+    <script>
+        const apikey = "93fcab14dcf0ce073294a83e207f6898";
+        const searchbox = document.querySelector(".search input");
+        const searchbutton = document.querySelector(".search button");
+        const searchicon= document.querySelector(".weather");
+
+      
+        async function checkWeather(city) {
+          const apiurl = `https://api.openweathermap.org/data/2.5/weather?units=metric&q=${city}&appid=${apikey}`;
+          const response = await fetch(apiurl);
+          const data = await response.json();
+      
+          console.log(data);
+      
+          document.querySelector("#city").innerHTML = data.name;
+          document.querySelector("#temp").innerHTML = Math.round(data.main.temp) + "°C";
+          document.querySelector("#per").innerHTML = data.main.humidity + "%";
+          document.querySelector("#km").innerHTML = Math.round(data.wind.speed) + " km/h";
+
+          if(data.weather[0].main === "Clouds"){
+            searchicon.src ="images/clouds.png";
+          }
+    
+          else if (data.weather[0].main === "Thunderstorm"){
+            searchicon.src = "images/thunderstorm.png";
+          }
+          else if (data.weather[0].main === "Snow"){
+            searchicon.src = "images/snow.png";
+          }
+          else if (data.weather[0].main === "Rain"){
+            searchicon.src = "images/rain.png";
+          }
+          else if (data.weather[0].main === "Drizzle"){
+            searchicon.src = "images/drizzle.png";
+          }
+          else if (data.weather[0].main === "Mist"){
+            searchicon.src = "images/mist.png";
+          }
+          
+          else if (data.weather[0].main === "Dust"){
+            searchicon.src = "images/desert.png";
+          }
+          else if (data.weather[0].main === "Fog"){
+            searchicon.src = "images/fog.png";
+          }
+          else if (data.weather[0].main === "Sand"){
+            searchicon.src = "images/sand.png";
+          }
+          
+          else if (data.weather[0].main === "Tornado"){
+            searchicon.src = "images/tornado.png";
+          }
+        
+          
+
+          document.querySelector(".card").style.display = "block";
+          document.querySelector(".search input").value = "";
+          
+        }
+
+      
+      
+        checkWeather("Ghazipur");
+      
+       
+        searchbutton.addEventListener("click", () => {
+          checkWeather(searchbox.value);
+        });
+
+      </script>
+      
+</body>
+</html>
